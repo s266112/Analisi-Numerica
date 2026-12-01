@@ -179,6 +179,22 @@ figure(3);
     grid on;
     hold off;
 
+    % --- Salvataggio dei grafici per il README ---
+
+    % 1. Costruisco il percorso della cartella img accanto allo script
+    cartella = fullfile(fileparts(mfilename('fullpath')), 'img');
+
+    % 2. Creo la cartella se non esiste
+    if ~exist(cartella, 'dir')
+        mkdir(cartella);
+    end
+
+    % 3. Salvo le figure 1, 2 e 3 come immagini
+    nomi = {'fig1_nodi_cg.png', 'fig2_nodi_cgl.png', 'fig3_geometria_cgl.png'};
+    for k = 1:3
+        exportgraphics(figure(k), fullfile(cartella, nomi{k}), 'Resolution', 150);
+    end
+
 
 % --- Chiusura file ---
 fclose(fid);

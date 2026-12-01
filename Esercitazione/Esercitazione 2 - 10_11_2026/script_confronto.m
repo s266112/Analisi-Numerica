@@ -89,6 +89,22 @@ for out = [1 fid]
     fprintf(out, '%s\n', repmat('-', 1, 45));
 end
 
+% --- Salvataggio dei grafici per il README ---
+
+% 1. Costruisco il percorso della cartella img accanto allo script
+cartella = fullfile(fileparts(mfilename('fullpath')), 'img');
+
+% 2. Creo la cartella se non esiste
+if ~exist(cartella, 'dir')
+    mkdir(cartella);
+end
+
+% 3. Salvo le figure 4 e 5 come immagini
+nomi = {'fig4_confronto_n5.png', 'fig5_confronto_n35.png'};
+for i = 1:length(nfig)
+    exportgraphics(figure(nfig(i)), fullfile(cartella, nomi{i}), 'Resolution', 150);
+end
+
 
 % --- Chiusura file ---
 fclose(fid);

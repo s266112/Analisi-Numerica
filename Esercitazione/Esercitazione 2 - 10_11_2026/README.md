@@ -19,6 +19,7 @@
 ├── 📄 confronto.txt
 ├── 📄 runge.txt
 ├── 📄 convergenza.txt
+├── 🖼️ img/                    → le 8 figure in .png (create dagli script)
 ├── 📝 Relazione.docx / Relazione.pdf
 └── 📖 README.md
 ```
@@ -96,7 +97,17 @@ $$\|f-p_n\|_\infty=O\left(n^{-1/2}\right)$$
 
 ## 📊 Risultati
 
-### 🎯 Addensamento dei nodi in [−1, 1] (`nodi.txt`)
+### 🎯 Nodi di Chebyshev in [−1, 1] (`script_nodi` → `nodi.txt`)
+
+I nodi **CG** sono più fitti vicino agli estremi e più radi al centro, ma nessun nodo tocca −1 o 1.
+
+![Figura 1 – Nodi CG](img/fig1_nodi_cg.png)
+
+I nodi **CGL** fanno lo stesso, però il primo e l'ultimo coincidono esattamente con −1 e 1.
+
+![Figura 2 – Nodi CGL](img/fig2_nodi_cgl.png)
+
+📏 Per misurare l'addensamento confronto la distanza tra i due nodi vicini all'estremo con quella tra i due nodi centrali:
 
 | Nodi | m | Distanza agli estremi | Distanza al centro | Centro / estremi |
 |---|---|---|---|---|
@@ -105,16 +116,40 @@ $$\|f-p_n\|_\infty=O\left(n^{-1/2}\right)$$
 | CGL | 10 | 6.0307e−02 | 3.4730e−01 | 5.76 |
 | CGL | 20 | 1.3639e−02 | 1.6516e−01 | 12.11 |
 
-🔍 Verifica geometrica CGL: max |proiezioni − nodi CGL| = **3.3e−16** (zero di macchina ✅)
+👉 Rapporto sempre > 1 e crescente con m; per i CGL è circa il doppio.
 
-### ↔️ Confronto CG / CGL (`confronto.txt`)
+🌙 **Perché si addensano?** I CGL sono le proiezioni sull'asse x di punti equispaziati sulla semicirconferenza: vicino agli estremi la curva è quasi verticale, quindi le proiezioni finiscono vicinissime.
+
+![Figura 3 – Interpretazione geometrica dei CGL](img/fig3_geometria_cgl.png)
+
+🔍 Verifica: max |proiezioni − nodi CGL| = **3.3e−16** (zero di macchina ✅)
+
+### ↔️ Confronto CG / CGL (`script_confronto` → `confronto.txt`)
+
+Con **n = 5** i due insiemi hanno in comune solo il nodo centrale: i CGL arrivano a ±1, i CG si fermano a ±0.9511.
+
+![Figura 4 – Confronto CG/CGL con n = 5](img/fig4_confronto_n5.png)
+
+Con **n = 35** l'addensamento agli estremi è evidente per tutti e due, e solo i CGL comprendono gli estremi.
+
+![Figura 5 – Confronto CG/CGL con n = 35](img/fig5_confronto_n35.png)
 
 | n | CG: x₁ − a | CGL: x₁ − a | CGL contengono gli estremi? |
 |---|---|---|---|
 | 5 | 4.8943e−02 | 0 | ✅ sì |
 | 35 | 1.0069e−03 | 0 | ✅ sì |
 
-### 🌊 Runge, gradi 2–14 (`runge.txt`)
+👉 Per i CG la distanza dall'estremo cala con n ma non si annulla mai; per i CGL è sempre 0.
+
+### 🌊 Fenomeno di Runge (`script_runge` → `runge.txt`)
+
+Con grado 12, l'interpolante sui nodi **equispaziati** segue bene f al centro ma vicino agli estremi oscilla e scende fino a circa −3.6. Quella sui nodi **CGL** resta attaccata a f ovunque.
+
+![Figura 6 – Runge e interpolanti di grado 12](img/fig6_runge_grado12.png)
+
+L'errore degli equispaziati è tutto vicino agli estremi (picchi ≈ 3.66 per x ≈ ±4.8); quello CGL resta sotto 0.09 ed è distribuito in modo uniforme.
+
+![Figura 7 – Errore puntuale di grado 12](img/fig7_errore_grado12.png)
 
 | Grado | Equisp. | CGL |
 |---|---|---|
@@ -128,7 +163,7 @@ $$\|f-p_n\|_\infty=O\left(n^{-1/2}\right)$$
 
 (tabella completa con anche i gradi dispari in `runge.txt` 📄)
 
-### 📉 Convergenza, k = 1, 3, …, 31 (`convergenza.txt`)
+### 📉 Convergenza, k = 1, 3, …, 31 (`script_convergenza` → `convergenza.txt`)
 
 | Grado | Equisp. 🔴 | CGL 🔵 | CG 🟢 |
 |---|---|---|---|
@@ -139,6 +174,10 @@ $$\|f-p_n\|_\infty=O\left(n^{-1/2}\right)$$
 | 21 | 1.7602e+01 | 3.0214e−02 | 2.5262e−02 |
 | 25 | 7.5764e+01 | 1.3649e−02 | 1.1411e−02 |
 | 31 | **7.0408e+02** 💥 | **4.1429e−03** ✅ | **3.4635e−03** ✅ |
+
+In scala semilogaritmica una retta vuol dire andamento esponenziale: dal grado 9 gli **equispaziati** salgono su una retta (l'errore raddoppia ogni 2 gradi), mentre **CGL** e **CG** scendono su due rette quasi parallele.
+
+![Figura 8 – Errore al variare del grado](img/fig8_convergenza.png)
 
 ---
 
@@ -164,21 +203,6 @@ $$\|f-p_n\|_\infty=O\left(n^{-1/2}\right)$$
 - 🖨️ **Stampa doppia** con `for out = [1 fid]`: 1 = Command Window, `fid` = file `.txt`. Una sola riga di `fprintf` scrive in tutti e due.
 - 0️⃣ `-0.0000` nelle tabelle = zero di macchina (cos(π/2) ≈ 6e−17), non è un errore.
 - 🔢 Numeri di figura tutti diversi (1–8), così gli script non si sovrascrivono le figure.
-
----
-
-## 🖼️ Figure
-
-| Figura | Script | Cosa mostra |
-|---|---|---|
-| 1️⃣ | `script_nodi` | Nodi CG in [−1, 1], m = 10 e 20 |
-| 2️⃣ | `script_nodi` | Nodi CGL in [−1, 1], m = 10 e 20 |
-| 3️⃣ | `script_nodi` | Interpretazione geometrica dei CGL (semicirconferenza) |
-| 4️⃣ | `script_confronto` | Confronto CG / CGL, n = 5 |
-| 5️⃣ | `script_confronto` | Confronto CG / CGL, n = 35 |
-| 6️⃣ | `script_runge` | Runge + interpolanti di grado 12 (equisp. e CGL) |
-| 7️⃣ | `script_runge` | Errore puntuale \|f − p₁₂\| |
-| 8️⃣ | `script_convergenza` | Errore vs grado in semilogy (equisp., CGL, CG) |
 
 ---
 

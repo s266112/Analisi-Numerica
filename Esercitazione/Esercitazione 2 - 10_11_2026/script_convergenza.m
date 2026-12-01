@@ -75,6 +75,18 @@ ylim([1e-3, 1e3]);
 grid on;
 hold off;
 
+% --- Salvataggio del grafico per il README ---
+
+% 1. Costruisco il percorso della cartella img accanto allo script
+cartella = fullfile(fileparts(mfilename('fullpath')), 'img');
+
+% 2. Creo la cartella se non esiste
+if ~exist(cartella, 'dir')
+    mkdir(cartella);
+end
+
+% 3. Salvo la figura 8 come immagine
+exportgraphics(figure(8), fullfile(cartella, 'fig8_convergenza.png'), 'Resolution', 150);
 
 % --- Chiusura file ---
 fclose(fid);
