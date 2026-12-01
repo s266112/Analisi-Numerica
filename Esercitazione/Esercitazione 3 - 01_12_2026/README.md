@@ -11,8 +11,7 @@
 ├── 🔧 lugauss.m           → fattorizzazione LU senza pivoting (MEG)
 ├── ▶️ scriptlu.m          → punti a–g: sistema, soluzione con e senza pivoting, residuo, errore, figura
 ├── 📄 scriptlu.txt        → tutte le tabelle dei risultati
-├── 📁 img/
-│   └── 🖼️ hilb.png        → errore per componente con e senza pivoting
+├── 🖼️ img/                → la figura in .png (creata dallo script)
 ├── 📝 Relazione_3.docx / Relazione_3.pdf
 └── 📖 README.md
 ```
@@ -24,7 +23,7 @@
 Apri MATLAB nella cartella del progetto e scrivi nella **Command Window**:
 
 ```matlab
->> scriptlu     % Figura 1 → scriptlu.txt + img/hilb.png
+>> scriptlu     % Figura 1 → scriptlu.txt
 ```
 
 🧪 Per provare la function da sola:
@@ -112,6 +111,10 @@ $$\kappa_2(A)=\|A\|_2\,\|A^{-1}\|_2,\qquad e_{rel}\le\kappa_2(A)\,r_{rel}$$
 | 7 | 14.475391053141593 | 0.999999738444260 |
 | 8 | 5.093952376217461 | 1.000000078726921 |
 
+In scala semilogaritmica l'errore per componente senza pivoting 🔴 sta tra 7e−2 e 40, quello con pivoting 🔵 tra 2e−11 e 3e−7: le due curve sono separate da **7–9 ordini di grandezza**, e in entrambi i casi gli errori più grandi sono sulle componenti 5–7.
+
+![Figura 1 – Errore per componente con e senza pivoting](img/hilb.png)
+
 ### ⚖️ Confronto finale
 
 | Metodo | r_rel | e_rel | κ₂(A)·r_rel |
@@ -143,18 +146,7 @@ $$\kappa_2(A)=\|A\|_2\,\|A^{-1}\|_2,\qquad e_{rel}\le\kappa_2(A)\,r_{rel}$$
 - 🔢 Il pivot vale −9.9998e−13 e non esattamente −1e−12: è l'arrotondamento di 1 − 10⁻¹².
 - 🖨️ **Stampa doppia** con `for out = [1 fid]`: 1 = Command Window, `fid` = file `.txt`. Il vettore x̄ a video usa `format long` + `disp` (come chiede la consegna), su file `fprintf`.
 - 📉 Nella figura nessun errore per componente è esattamente 0, quindi in `semilogy` si vedono tutti i punti.
-
----
-
-## 🖼️ Figure
-
-| Figura | Script | Cosa mostra |
-|---|---|---|
-| 1️⃣ | `scriptlu` | Errore \|x̄ᵢ − 1\| per componente in semilogy, senza pivoting 🔴 e con pivoting 🔵 |
-
-![Errore per componente con e senza pivoting](img/hilb.png)
-
-🔍 Le due curve sono separate da **7–9 ordini di grandezza**; in entrambi i casi gli errori più grandi sono sulle componenti 5–7.
+- 🖼️ La figura in `img/` viene salvata da un blocco in fondo allo script, con `exportgraphics`.
 
 ---
 

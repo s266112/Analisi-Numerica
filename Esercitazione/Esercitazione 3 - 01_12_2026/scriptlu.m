@@ -226,8 +226,6 @@ figure(1);
     exportgraphics(figure(1), fullfile(cartella, 'hilb.png'), 'Resolution', 150);
 
 
-
-
 % --- Chiusura file ---
 fclose(fid);
 
