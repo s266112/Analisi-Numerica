@@ -68,6 +68,23 @@ else
 end
 fprintf('\n');
 
+% --- Salvataggio dei grafici per il README ---
+
+% 1. Costruisco il percorso della cartella img accanto allo script
+cartella = fullfile(fileparts(mfilename('fullpath')), 'img');
+
+% 2. Creo la cartella se non esiste
+if ~exist(cartella, 'dir')
+    mkdir(cartella);
+end
+
+% 3. Salvo le figure 4 e 5 come immagini
+nfig = [4 5];
+nomi = {'fig4_test_funzione.png', 'fig5_test_convergenza.png'};
+for i = 1:length(nfig)
+    exportgraphics(figure(nfig(i)), fullfile(cartella, nomi{i}), 'Resolution', 150);
+end
+
 
 
 

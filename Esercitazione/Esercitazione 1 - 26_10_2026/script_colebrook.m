@@ -168,3 +168,21 @@ figure (2);
     fclose (fid2);
 
     fprintf ('\nStime salvate nel file stima_convergenza.txt\n\n');
+
+
+    % --- Salvataggio dei grafici per il README ---
+
+    % 1. Costruisco il percorso della cartella img accanto allo script
+    cartella = fullfile(fileparts(mfilename('fullpath')), 'img');
+
+    % 2. Creo la cartella se non esiste
+    if ~exist(cartella, 'dir')
+        mkdir(cartella);
+    end
+
+    % 3. Salvo le figure 1, 2 e 3 come immagini
+    nfig = [1 2 3];
+    nomi = {'fig1_localizzazione.png', 'fig2_puntofisso.png', 'fig3_convergenza.png'};
+    for i = 1:length(nfig)
+        exportgraphics(figure(nfig(i)), fullfile(cartella, nomi{i}), 'Resolution', 150);
+    end
