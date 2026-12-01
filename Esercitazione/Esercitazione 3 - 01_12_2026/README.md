@@ -11,7 +11,8 @@
 ├── 🔧 lugauss.m           → fattorizzazione LU senza pivoting (MEG)
 ├── ▶️ scriptlu.m          → punti a–g: sistema, soluzione con e senza pivoting, residuo, errore, figura
 ├── 📄 scriptlu.txt        → tutte le tabelle dei risultati
-├── 🖼️ figura1.png         → errore per componente con e senza pivoting
+├── 📁 img/
+│   └── 🖼️ hilb.png        → errore per componente con e senza pivoting
 ├── 📝 Relazione_3.docx / Relazione_3.pdf
 └── 📖 README.md
 ```
@@ -23,7 +24,7 @@
 Apri MATLAB nella cartella del progetto e scrivi nella **Command Window**:
 
 ```matlab
->> scriptlu     % Figura 1 → scriptlu.txt
+>> scriptlu     % Figura 1 → scriptlu.txt + img/hilb.png
 ```
 
 🧪 Per provare la function da sola:
@@ -151,7 +152,7 @@ $$\kappa_2(A)=\|A\|_2\,\|A^{-1}\|_2,\qquad e_{rel}\le\kappa_2(A)\,r_{rel}$$
 |---|---|---|
 | 1️⃣ | `scriptlu` | Errore \|x̄ᵢ − 1\| per componente in semilogy, senza pivoting 🔴 e con pivoting 🔵 |
 
-![Errore per componente con e senza pivoting](figura1.png)
+![Errore per componente con e senza pivoting](img/hilb.png)
 
 🔍 Le due curve sono separate da **7–9 ordini di grandezza**; in entrambi i casi gli errori più grandi sono sulle componenti 5–7.
 
